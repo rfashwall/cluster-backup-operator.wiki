@@ -2,7 +2,7 @@
 
 In this hands-on workshop, we will learn how to build infrastructure management tools using Kubernetes Operators written in Go. 
 
-Kubernetes Operators extend Kubernetes functionality by automating complex, domain-specific tasks and managing custom resources at scale. Throughout this workshop, you'll gain a deep understanding of the Operator pattern, best practices in Operator development, and how to use Go to create robust, production-grade Operators.
+Kubernetes Operators extend Kubernetes functionality by automating complex, domain-specific tasks and managing custom resources at scale. 
 
 **Objective:** Create a Kubernetes Operator in Go to automate the backup and restore of a Kubernetes cluster stored in MinIO S3.
 
