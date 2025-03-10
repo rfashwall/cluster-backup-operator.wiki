@@ -301,7 +301,82 @@ This marks the backup as completed and records the filename for future reference
 
 ## Testing the Full Backup Process
 
-To test the complete backup process:
+### Create test resources
+### Create test resources
+
+1. Create a Namespace
+
+```bash
+kubectl create namespace nginx
+```
+
+2. Create a Secret
+
+```bash
+kubectl create secret generic my-nginx-secret \
+  --from-literal=username=myuser \
+  --from-literal=password=MySuperSecretPassword \
+  --namespace=nginx
+```
+
+3. Create an Nginx Deployment
+
+```bash
+kubectl apply -f - <<EOF
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: nginx-deployment
+  namespace: nginx
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: nginx
+  template:
+    metadata:
+      labels:
+        app: nginx
+    spec:
+      containers:
+      - name: nginx
+        image: nginx:1.23.4 # Using a specific version tag
+        ports:
+        - containerPort: 80
+        env:
+        - name: USERNAME
+          valueFrom:
+            secretKeyRef:
+              name: my-nginx-secret
+              key: username
+        - name: PASSWORD
+          valueFrom:
+            secretKeyRef:
+              name: my-nginx-secret
+              key: password
+EOF
+```
+
+4. Create a Service
+
+```bash
+kubectl apply -f - <<EOF
+apiVersion: v1
+kind: Service
+metadata:
+  name: nginx-service
+  namespace: nginx
+spec:
+  selector:
+    app: nginx
+  ports:
+    - protocol: TCP
+      port: 80
+      targetPort: 80
+  type: NodePort
+EOF
+```
+### Test the complete backup process
 
 1. Install manifests:
    ```sh
@@ -320,9 +395,13 @@ To test the complete backup process:
     kind: Backup
     metadata:
         name: backup-sample
+        namespace: nginx
     spec:
         resources:
-        - name: ConfigMap
+        - name: Secret
+          group: ""
+          version: v1
+        - name: Service
           group: ""
           version: v1
         - name: Deployment
