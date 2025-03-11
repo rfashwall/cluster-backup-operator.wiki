@@ -158,9 +158,9 @@ type BackupReconciler struct {
 The controller needs appropriate permissions, defined via annotations:
 
 ```go
-//+kubebuilder:rbac:groups=backup.example.com,resources=backups,verbs=get;list;watch;create;update;patch;delete
-//+kubebuilder:rbac:groups=backup.example.com,resources=backups/status,verbs=get;update;patch
-//+kubebuilder:rbac:groups=backup.example.com,resources=backups/finalizers,verbs=update
+//+kubebuilder:rbac:groups=devopsdayszh.operators.com,resources=backups,verbs=get;list;watch;create;update;patch;delete
+//+kubebuilder:rbac:groups=devopsdayszh.operators.com,resources=backups/status,verbs=get;update;patch
+//+kubebuilder:rbac:groups=devopsdayszh.operators.com,resources=backups/finalizers,verbs=update
 
 // For accessing resources to back up
 //+kubebuilder:rbac:groups="",resources=*,verbs=get;list
@@ -456,9 +456,9 @@ type BackupReconciler struct {
 	Dynamic dynamic.Interface
 }
 
-//+kubebuilder:rbac:groups=backup.example.com,resources=backups,verbs=get;list;watch;create;update;patch;delete
-//+kubebuilder:rbac:groups=backup.example.com,resources=backups/status,verbs=get;update;patch
-//+kubebuilder:rbac:groups=backup.example.com,resources=backups/finalizers,verbs=update
+//+kubebuilder:rbac:groups=devopsdayszh.operators.com,resources=backups,verbs=get;list;watch;create;update;patch;delete
+//+kubebuilder:rbac:groups=devopsdayszh.operators.com,resources=backups/status,verbs=get;update;patch
+//+kubebuilder:rbac:groups=devopsdayszh.operators.com,resources=backups/finalizers,verbs=update
 
 // For simplicity, we're adding RBAC permissions to list and get all resources.
 // In a production setting, you'd want to be more specific about what your Operator needs to access.
