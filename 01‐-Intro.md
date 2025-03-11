@@ -27,12 +27,12 @@ Kubernetes Operators extend Kubernetes functionality by automating complex, doma
 
 ### **Agenda**
 
-#### **Part 1: Setting Up the Development Environment (20 minutes)**
+#### **Part 1: Setting Up the Development Environment**
 - **Install Prerequisites:**  Download and install Go, Kind, Docker, Helm, and the Operator SDK. We'll walk through verifying each installation.
 - **Create a Local Kubernetes Cluster:** Use Kind to set up a local Kubernetes cluster for development and testing. 
 - **Deploy MinIO:** Set up MinIO as our S3-compatible object storage solution for the workshop.
 
-#### **Part 2: Kubernetes and Operators (20 minutes)** 
+#### **Part 2: Kubernetes and Operators** 
 
 - **Kubernetes Fundamentals:**
     - What a cluster is and its components (nodes, pods, deployments)
@@ -42,13 +42,13 @@ Kubernetes Operators extend Kubernetes functionality by automating complex, doma
     - Their purpose and how they extend Kubernetes' functionality
     - How they automate complex tasks for your applications
 
-#### **Part 3: Understanding the Operator Framework (25 minutes)**
+#### **Part 3: Understanding the Operator Framework**
 - **Operator Anatomy:** Explore the essential components that make up a Kubernetes Operator.
 - **Operator SDK Introduction:**  Get started with the Operator SDK, a powerful toolkit for streamlining Operator development. 
 - **Writing Your First Operator:** We'll write a simple Operator in Go to illustrate the basic structure and functionality.
 - **Creating Custom Resource Definitions (CRDs):** Define custom resources to extend Kubernetes' API for our backup and restore operations.  
 
-#### **Part 4: Building the Backup & Restore Operator (60 minutes)**
+#### **Part 4: Building the Backup & Restore Operator**
 - **Designing the Operator:**  Define the structure of your Custom Resources (CRs) for backup and restore requests.
 - **Implementing the Reconciliation Loop:**
     - Watch for new backup and restore requests made by users. 
@@ -56,7 +56,7 @@ Kubernetes Operators extend Kubernetes functionality by automating complex, doma
 - **Error Handling and Debugging:**  Learn best practices for error handling, logging, and debugging your Operator code. 
 - **Deployment and Testing:** Deploy your Operator to the local Kubernetes cluster and run tests to ensure it's working correctly. 
 
-#### **Part 5: Wrap-up & Q&A (10 minutes)**
+#### **Part 5: Wrap-up & Q&A**
 - **Key Takeaways:**  Review the essential concepts and techniques you've learned throughout the workshop.
 - **Open Q&A:**  Ask questions, get clarification, and discuss any aspect of Operator development.
 - **Next Steps and Resources:**  Discover additional resources and learning materials to continue your Operator development journey.
