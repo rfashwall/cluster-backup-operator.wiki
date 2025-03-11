@@ -197,10 +197,10 @@ import (
 	"sigs.k8s.io/controller-runtime/pkg/log"
 )
 
-// +kubebuilder:rbac:groups=cluster.example.com,resources=restores,verbs=get;list;watch;create;update;patch;delete
-// +kubebuilder:rbac:groups=cluster.example.com,resources=restores/status,verbs=get;update;patch
-// +kubebuilder:rbac:groups=cluster.example.com,resources=restores/finalizers,verbs=update
-// +kubebuilder:rbac:groups=cluster.example.com,resources=backups,verbs=get;list;watch  // Need to read Backups!
+// +kubebuilder:rbac:groups=devopsdayszh.operators.com,resources=restores,verbs=get;list;watch;create;update;patch;delete
+// +kubebuilder:rbac:groups=devopsdayszh.operators.com,resources=restores/status,verbs=get;update;patch
+// +kubebuilder:rbac:groups=devopsdayszh.operators.com,resources=restores/finalizers,verbs=update
+// +kubebuilder:rbac:groups=devopsdayszh.operators.com,resources=backups,verbs=get;list;watch  // Need to read Backups!
 // +kubebuilder:rbac:groups="",resources=secrets,verbs=get;list;watch // Needed to read secrets!
 // +kubebuilder:rbac:groups=*,resources=*,verbs=create;update;patch;delete  // Broad permissions for applying resources
 // RestoreReconciler reconciles a Restore object
