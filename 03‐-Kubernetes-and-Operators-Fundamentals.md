@@ -153,4 +153,5 @@ The reconciliation loop is the core control loop within a controller:
 4. **Repeat**: Continue the process indefinitely
 
 This pattern ensures that the system always converges toward the desired state, even in the face of failures or external changes.
+
 ![reconcile-loop](https://github.com/user-attachments/assets/9bc835fc-d269-45b6-a29c-ec6b88f8a8bf)
