@@ -57,6 +57,6 @@ Kubernetes Operators extend Kubernetes functionality by automating complex, doma
 - **Deployment and Testing:** Deploy your Operator to the local Kubernetes cluster and run tests to ensure it's working correctly. 
 
 #### **Part 5: Wrap-up & Q&A**
-- **Key Takeaways:**  Review the essential concepts and techniques you've learned throughout the workshop.
-- **Open Q&A:**  Ask questions, get clarification, and discuss any aspect of Operator development.
+- **Key Takeaways:**  Review the essential concepts and techniques
+- **Open Q&A:** 
 - **Next Steps and Resources:**  Discover additional resources and learning materials to continue your Operator development journey.
