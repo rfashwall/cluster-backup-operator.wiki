@@ -30,9 +30,8 @@ operator-sdk create api --group devopsdayszh --version v1alpha1 --kind Backup --
 ```
 
 This creates:
-- `api/v1alpha1/backup_types.go`: Where you'll define  CRD schema
-- `controllers/backup_controller.go`: Where you'll implement the controller logic
-- Additional scaffold files in `api/` and `controllers/` directories
+- `api/v1alpha1/backup_types.go`: Where CRD schema is defined
+- `controllers/backup_controller.go`: Includes implementation of the controller logic
 
 ## Step 3: Define  Custom Resource
 
@@ -131,9 +130,9 @@ type BackupReconciler struct {
 	Scheme *runtime.Scheme
 }
 
-//+kubebuilder:rbac:groups=backups.example.com,resources=backups,verbs=get;list;watch;create;update;patch;delete
-//+kubebuilder:rbac:groups=backups.example.com,resources=backups/status,verbs=get;update;patch
-//+kubebuilder:rbac:groups=backups.example.com,resources=backups/finalizers,verbs=update
+//+kubebuilder:rbac:groups=backups.devopsdayszh.com,resources=backups,verbs=get;list;watch;create;update;patch;delete
+//+kubebuilder:rbac:groups=backups.devopsdayszh.com,resources=backups/status,verbs=get;update;patch
+//+kubebuilder:rbac:groups=backups.devopsdayszh.com,resources=backups/finalizers,verbs=update
 
 // Reconcile handles the backup resource
 func (r *BackupReconciler) Reconcile(ctx context.Context, req ctrl.Request) (ctrl.Result, error) {
@@ -191,14 +190,12 @@ The controller:
 First, install the Custom Resource Definition in  cluster:
 
 ```bash
-# Install the CRDs into the cluster
 make install
 ```
 
 Then run the operator locally:
 
 ```bash
-# Run the operator locally (without building an image)
 make run
 ```
 
@@ -314,9 +311,9 @@ Here we define the main controller structure:
 ## RBAC Annotations
 
 ```go
-//+kubebuilder:rbac:groups=backups.example.com,resources=backups,verbs=get;list;watch;create;update;patch;delete
-//+kubebuilder:rbac:groups=backups.example.com,resources=backups/status,verbs=get;update;patch
-//+kubebuilder:rbac:groups=backups.example.com,resources=backups/finalizers,verbs=update
+//+kubebuilder:rbac:groups=backups.devopsdayszh.com,resources=backups,verbs=get;list;watch;create;update;patch;delete
+//+kubebuilder:rbac:groups=backups.devopsdayszh.com,resources=backups/status,verbs=get;update;patch
+//+kubebuilder:rbac:groups=backups.devopsdayszh.com,resources=backups/finalizers,verbs=update
 
 ```
 
@@ -351,7 +348,6 @@ func (r *BackupReconciler) Reconcile(ctx context.Context, req ctrl.Request) (ctr
 This section begins the reconciliation function:
 - Creates a logger from the context
 - Logs the start of reconciliation
-- Attempts to fetch the Backup resource that triggered the reconciliation
 - Handles errors
 
 ## Reconciliation Logic (Second Part)
@@ -377,8 +373,7 @@ This section begins the reconciliation function:
 ```
 
 This section implements the core business logic:
-- Logs the backup content (the primary function of this simple operator)
-- Checks if the backup has been processed before
+- Logs the message 
 - If not processed:
   - Updates the status to mark it as processed
   - Handles any errors during status update
