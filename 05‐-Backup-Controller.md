@@ -389,8 +389,8 @@ EOF
    ```
 
 3. Create a backup:
-   ```sh
-   cat <<EOF | kubectl apply -f -
+```sh
+kubectl apply -f - <<EOF
     apiVersion: devopsdayszh.operators.com/v1alpha1
     kind: Backup
     metadata:
@@ -409,7 +409,7 @@ EOF
           version: v1
         storageBucket: devopsdayszh
 EOF
-   ```
+```
 
 4. Monitor the backup status:
    ```sh
