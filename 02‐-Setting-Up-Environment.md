@@ -3,7 +3,6 @@ We'll be using the following tools:
 - **Go:**  Our programming language ([https://go.dev/](https://go.dev/))
 - **Kind:**  To create a local Kubernetes cluster ([https://kind.sigs.k8s.io/](https://kind.sigs.k8s.io/))
 - **Docker:**  For containerization (often installed alongside Kind) ([https://www.docker.com/](https://www.docker.com/))
-- **Helm:**  A package manager for Kubernetes ([https://helm.sh/](https://helm.sh/))
 - **Operator SDK:**  A toolkit for building Operators ([https://sdk.operatorframework.io/](https://sdk.operatorframework.io/))
 - **MinIO:** S3-compatible object storage for our backups ([https://min.io/](https://min.io/)) 
 
@@ -29,16 +28,7 @@ We'll be using the following tools:
 
 * **If You Need Docker:** If Docker isn't installed, go to [https://www.docker.com/products/docker-desktop/](https://www.docker.com/products/docker-desktop/) and follow the instructions for your operating system.
 
-## Step 4: Install Helm
-
-1.  **Refer to Helm's Documentation:** [https://helm.sh/docs/intro/install/](https://helm.sh/docs/intro/install/)
-
-2. **Verify Installation:**
-   ```bash
-   helm version
-   ```
-
-## Step 5: Install Operator SDK 
+## Step 4: Install Operator SDK 
 
 1. Refer to installation documentation [https://sdk.operatorframework.io/docs/installation/](https://sdk.operatorframework.io/docs/installation/)
 
