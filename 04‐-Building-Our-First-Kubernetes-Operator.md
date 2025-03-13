@@ -130,9 +130,9 @@ type BackupReconciler struct {
 	Scheme *runtime.Scheme
 }
 
-//+kubebuilder:rbac:groups=backups.devopsdayszh.com,resources=backups,verbs=get;list;watch;create;update;patch;delete
-//+kubebuilder:rbac:groups=backups.devopsdayszh.com,resources=backups/status,verbs=get;update;patch
-//+kubebuilder:rbac:groups=backups.devopsdayszh.com,resources=backups/finalizers,verbs=update
+//+kubebuilder:rbac:groups=backups.devopsdayszh.operators.com,resources=backups,verbs=get;list;watch;create;update;patch;delete
+//+kubebuilder:rbac:groups=backups.devopsdayszh.operators.com,resources=backups/status,verbs=get;update;patch
+//+kubebuilder:rbac:groups=backups.devopsdayszh.operators.com,resources=backups/finalizers,verbs=update
 
 // Reconcile handles the backup resource
 func (r *BackupReconciler) Reconcile(ctx context.Context, req ctrl.Request) (ctrl.Result, error) {
@@ -311,9 +311,9 @@ Here we define the main controller structure:
 ## RBAC Annotations
 
 ```go
-//+kubebuilder:rbac:groups=backups.devopsdayszh.com,resources=backups,verbs=get;list;watch;create;update;patch;delete
-//+kubebuilder:rbac:groups=backups.devopsdayszh.com,resources=backups/status,verbs=get;update;patch
-//+kubebuilder:rbac:groups=backups.devopsdayszh.com,resources=backups/finalizers,verbs=update
+//+kubebuilder:rbac:groups=backups.devopsdayszh.operators.com,resources=backups,verbs=get;list;watch;create;update;patch;delete
+//+kubebuilder:rbac:groups=backups.devopsdayszh.operators.com,resources=backups/status,verbs=get;update;patch
+//+kubebuilder:rbac:groups=backups.devopsdayszh.operators.com,resources=backups/finalizers,verbs=update
 
 ```
 
