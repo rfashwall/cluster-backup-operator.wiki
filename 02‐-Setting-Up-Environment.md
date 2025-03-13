@@ -37,7 +37,7 @@ We'll be using the following tools:
    operator-sdk version
    ```
 
-## Step 6: Run MinIO
+## Step 5: Run MinIO
 
  - We'll use Docker to set up a MinIO instance.
 
