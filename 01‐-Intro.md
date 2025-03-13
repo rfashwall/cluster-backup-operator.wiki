@@ -20,7 +20,6 @@ Kubernetes Operators extend Kubernetes functionality by automating complex, doma
 - **Favorite IDE** (e.g., VS Code)
 - **Kind** for local Kubernetes cluster setup (https://kind.sigs.k8s.io/)
 - **Docker** (https://docs.docker.com/desktop/)
-- **Helm** (https://helm.sh/)
 - **Operator SDK** (https://sdk.operatorframework.io/)
 
 ---
