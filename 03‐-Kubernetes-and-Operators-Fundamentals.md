@@ -156,6 +156,37 @@ This pattern ensures that the system always converges toward the desired state, 
 
 ![reconcile-loop](https://github.com/user-attachments/assets/9bc835fc-d269-45b6-a29c-ec6b88f8a8bf)
 
+## What is the Operator SDK?
+
+The Operator SDK is a tool that helps you build Kubernetes Operators quickly and easily. Think of it as a project generator that creates all the boilerplate code you need.
+
+### What does the Operator SDK create for you?
+
+When you use the Operator SDK, it generates a complete project structure with:
+
+1. **Custom Resource Definition (CRD)** - This defines a new type of Kubernetes resource (like `Backup`)
+2. **Controller Code** - This watches for your custom resources and takes action
+3. **Configuration Files** - RBAC permissions, deployment manifests, etc.
+4. **Build Tools** - Makefile with commands to build, test, and deploy
+5. **Project Structure** - Organized folders following Kubernetes best practices
+
+### Simple Analogy
+
+Think of the Operator SDK like a house blueprint generator:
+- You tell it "I want a house for backups" 
+- It gives you the complete blueprints, foundation, and basic structure
+- You then customize the rooms (add your backup logic)
+
+### Operator SDK vs Manual Development
+
+| What you need | Manual Way | Operator SDK Way |
+|---------------|------------|------------------|
+| Project setup | Hours of boilerplate | 2 minutes |
+| CRD definition | Write YAML by hand | Auto-generated |
+| Controller skeleton | Start from scratch | Ready template |
+| Build system | Create your own | Makefile included |
+| RBAC permissions | Figure out yourself | Generated for you |
+
 
 ## Hands-on Exercise: Observe Controller Behavior
 
