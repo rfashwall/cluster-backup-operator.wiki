@@ -20,6 +20,26 @@ This command creates several files and directories:
 - `Makefile`: Contains helpful commands for development
 - `config/`: Contains Kubernetes manifests
 
+### Understanding the Generated Project Structure
+
+Before we start building, let's understand what the Operator SDK will create for us:
+
+```
+cluster-backup-operator/          # Our project root
+├── Dockerfile                   # How to build our operator as a container
+├── Makefile                     # Commands to build, test, deploy
+├── PROJECT                      # Metadata about our project
+├── go.mod                       # Go dependencies
+├── cmd/main.go                  # The main entry point - starts our operator
+├── api/v1/                      # Custom Resource Definitions
+│   └── backup_types.go          # Defines what a "Backup" looks like
+├── internal/controller/         # The brain of our operator
+│   └── backup_controller.go     # Logic for handling Backup resources
+└── config/                      # Kubernetes configuration files
+    ├── crd/                     # Custom Resource Definition manifests
+    ├── rbac/                    # Permissions our operator needs
+    └── samples/                 # Example Backup resources
+```
 ## Step 2: Create an API and Controller
 
 Next, we'll define our custom resource (API) and create a controller for it.
