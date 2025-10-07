@@ -211,7 +211,7 @@ kind: Backup
 metadata:
   name: hello-operator
 spec:
-  message: "Hello DevOpsDays, this is my first Kubernetes Operator!"
+  message: "Hello CloudNativeDenmark, this is my first Kubernetes Operator!"
 ```
 
 Apply it to  cluster:
