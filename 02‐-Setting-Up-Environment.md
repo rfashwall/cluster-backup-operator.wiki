@@ -6,57 +6,8 @@ We'll be using the following tools:
 - **Operator SDK:**  A toolkit for building Operators ([https://sdk.operatorframework.io/](https://sdk.operatorframework.io/))
 - **MinIO:** S3-compatible object storage for our backups ([https://min.io/](https://min.io/)) 
 
-## Step 1: Install Go
 
-1. **Download:** Go to [https://go.dev/doc/install](https://go.dev/doc/install) and download the appropriate installer for your operating system.
-2. **Install:** Run the installer.  The default settings usually work well.
-3. **Verify:** Open your terminal or command prompt and run:
-   ```bash
-   go version 
-   ```
-   You should see the Go version you installed. 
-
-## Step 2: Install Kind
-
-1. **Follow the Kind Installation Instructions:** [https://kind.sigs.k8s.io/docs/user/quick-start/#installation](https://kind.sigs.k8s.io/docs/user/quick-start/#installation)
-2. **Verify Installation:**
-   ```bash
-   kind version
-   ```
-
-## Step 3: Install Docker 
-
-* **If You Need Docker:** If Docker isn't installed, go to [https://www.docker.com/products/docker-desktop/](https://www.docker.com/products/docker-desktop/) and follow the instructions for your operating system.
-
-## Step 4: Install Operator SDK 
-
-1. Refer to installation documentation [https://sdk.operatorframework.io/docs/installation/](https://sdk.operatorframework.io/docs/installation/)
-
-2. **Verify:**
-   ```bash
-   operator-sdk version
-   ```
-
-## Step 5: Run MinIO
-
- - We'll use Docker to set up a MinIO instance.
-
-   ```bash
-   docker run \
-   -p 9000:9000 \
-   -p 9001:9001 \
-   --user $(id -u):$(id -g) \
-   --name minio \
-   -e "MINIO_ROOT_USER=root" \
-   -e "MINIO_ROOT_PASSWORD=root1234" \
-   -v ${HOME}/minio/data:/data \
-   quay.io/minio/minio server /data --console-address ":9001"
-   ```
- - In a new browser open [http://localhost:9001](http://localhost:9001), login and create a new bucket named `devopsdayszh` 
-      ![minio console](https://github.com/user-attachments/assets/09a44b1b-a1a9-4d54-bee2-32bc60128df3)
-
-
-# Plan B: Using Github Codespace
+# Using Github Codespace(Recommended)
 
 Sometimes, setup would not work due to OS, or other unknown issues, we have a Plan B for you!
 
@@ -122,3 +73,55 @@ docker run \
    -v ${HOME}/minio/data:/data \
    quay.io/minio/minio server /data --console-address ":9001"
 ```
+
+# Local Setup
+
+## Step 1: Install Go
+
+1. **Download:** Go to [https://go.dev/doc/install](https://go.dev/doc/install) and download the appropriate installer for your operating system.
+2. **Install:** Run the installer.  The default settings usually work well.
+3. **Verify:** Open your terminal or command prompt and run:
+   ```bash
+   go version 
+   ```
+   You should see the Go version you installed. 
+
+## Step 2: Install Kind
+
+1. **Follow the Kind Installation Instructions:** [https://kind.sigs.k8s.io/docs/user/quick-start/#installation](https://kind.sigs.k8s.io/docs/user/quick-start/#installation)
+2. **Verify Installation:**
+   ```bash
+   kind version
+   ```
+
+## Step 3: Install Docker 
+
+* **If You Need Docker:** If Docker isn't installed, go to [https://www.docker.com/products/docker-desktop/](https://www.docker.com/products/docker-desktop/) and follow the instructions for your operating system.
+
+## Step 4: Install Operator SDK 
+
+1. Refer to installation documentation [https://sdk.operatorframework.io/docs/installation/](https://sdk.operatorframework.io/docs/installation/)
+
+2. **Verify:**
+   ```bash
+   operator-sdk version
+   ```
+
+## Step 5: Run MinIO
+
+ - We'll use Docker to set up a MinIO instance.
+
+   ```bash
+   docker run \
+   -p 9000:9000 \
+   -p 9001:9001 \
+   --user $(id -u):$(id -g) \
+   --name minio \
+   -e "MINIO_ROOT_USER=root" \
+   -e "MINIO_ROOT_PASSWORD=root1234" \
+   -v ${HOME}/minio/data:/data \
+   quay.io/minio/minio server /data --console-address ":9001"
+   ```
+ - In a new browser open [http://localhost:9001](http://localhost:9001), login and create a new bucket named `devopsdayszh` 
+      ![minio console](https://github.com/user-attachments/assets/09a44b1b-a1a9-4d54-bee2-32bc60128df3)
+
