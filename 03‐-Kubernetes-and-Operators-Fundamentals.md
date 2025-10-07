@@ -155,3 +155,136 @@ The reconciliation loop is the core control loop within a controller:
 This pattern ensures that the system always converges toward the desired state, even in the face of failures or external changes.
 
 ![reconcile-loop](https://github.com/user-attachments/assets/9bc835fc-d269-45b6-a29c-ec6b88f8a8bf)
+
+
+## Hands-on Exercise: Observe Controller Behavior
+
+Let's observe how controllers work in practice:
+
+### Step 1: Create a Deployment
+
+```bash
+kubectl create namespace controller-demo
+kubectl config set-context --current --namespace=controller-demo
+
+# Create deployment
+kubectl create deployment nginx --image=nginx:1.21 --replicas=3
+```
+
+### Step 2: Watch Controller Actions
+
+In one terminal, watch events:
+```bash
+kubectl get events --watch
+```
+
+In another terminal, watch pods:
+```bash
+kubectl get pods --watch
+```
+
+### Step 3: Trigger Reconciliation
+
+Delete a pod and watch the ReplicaSet controller recreate it:
+```bash
+# Get pod name
+kubectl get pods
+
+# Delete one pod
+kubectl delete pod <pod-name>
+
+# Watch the controller recreate it
+```
+
+### Step 4: Scale the Deployment
+
+```bash
+# Scale up
+kubectl scale deployment nginx --replicas=5
+
+# Scale down  
+kubectl scale deployment nginx --replicas=2
+```
+
+Observe how the controller creates/deletes pods to match the desired state.
+
+### Step 5: Simulate Node Failure
+
+```bash
+# Cordon a node (simulate failure)
+kubectl get nodes
+kubectl cordon <node-name>
+
+# Watch how pods get rescheduled
+kubectl get pods -o wide --watch
+```
+
+## Controller Best Practices
+
+### 1. Idempotency
+
+Ensure reconciliation can be run multiple times safely:
+
+```go
+// Bad: Always creates a new resource
+func (r *MyReconciler) Reconcile(ctx context.Context, req ctrl.Request) (ctrl.Result, error) {
+    // This will fail on second run
+    return r.Create(ctx, newResource)
+}
+
+// Good: Check if resource exists first
+func (r *MyReconciler) Reconcile(ctx context.Context, req ctrl.Request) (ctrl.Result, error) {
+    existing := &v1.Pod{}
+    err := r.Get(ctx, types.NamespacedName{Name: "my-pod"}, existing)
+    if errors.IsNotFound(err) {
+        // Create only if it doesn't exist
+        return r.Create(ctx, newResource)
+    }
+    return ctrl.Result{}, err
+}
+```
+
+### 2. Error Handling
+
+Handle errors gracefully and provide meaningful status updates:
+
+```go
+func (r *MyReconciler) Reconcile(ctx context.Context, req ctrl.Request) (ctrl.Result, error) {
+    // Fetch resource
+    resource := &myv1.MyResource{}
+    if err := r.Get(ctx, req.NamespacedName, resource); err != nil {
+        return ctrl.Result{}, client.IgnoreNotFound(err)
+    }
+    
+    // Perform operation
+    if err := r.doSomething(ctx, resource); err != nil {
+        // Update status with error
+        resource.Status.State = "Failed"
+        resource.Status.Message = err.Error()
+        r.Status().Update(ctx, resource)
+        
+        // Requeue with backoff
+        return ctrl.Result{RequeueAfter: time.Minute * 5}, nil
+    }
+    
+    // Success
+    resource.Status.State = "Ready"
+    resource.Status.Message = "Operation completed successfully"
+    r.Status().Update(ctx, resource)
+    
+    return ctrl.Result{}, nil
+}
+```
+
+### 3. Status Management
+
+Always update resource status to reflect current state:
+
+```go
+type BackupStatus struct {
+    State       string      `json:"state"`
+    Message     string      `json:"message,omitempty"`
+    LastBackup  metav1.Time `json:"lastBackup,omitempty"`
+    NextBackup  metav1.Time `json:"nextBackup,omitempty"`
+}
+```
