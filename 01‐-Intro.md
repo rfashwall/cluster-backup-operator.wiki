@@ -58,3 +58,21 @@ Kubernetes Operators extend Kubernetes functionality by automating complex, doma
 #### **Part 5: Wrap-up & Q&A**
 - **Open Q&A:** 
 - **Next Steps and Resources:**  Discover additional resources and learning materials to continue your Operator development journey.
+
+
+### 📖 Additional Resources
+
+- [Kubernetes Operator Documentation](https://kubernetes.io/docs/concepts/extend-kubernetes/operator/)
+- [Operator SDK Documentation](https://sdk.operatorframework.io/)
+- [Go Client for Kubernetes](https://github.com/kubernetes/client-go)
+- [Kubebuilder Book](https://book.kubebuilder.io/)
+
+### 🤝 Getting Help
+
+During the workshop:
+1. **Raise your hand** for immediate assistance
+2. **Use checkpoint branches** to catch up if you fall behind
+
+### 📝 Workshop Feedback
+
+After completing the workshop, please provide feedback to help us improve future sessions.
