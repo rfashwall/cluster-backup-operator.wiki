@@ -204,15 +204,17 @@ The controller initializes a MinIO client for storing backups:
 ```go
 // Initialize MinIO client
 minioClient, err := minio.New("localhost:9000", &minio.Options{
-    Creds:  credentials.NewStaticV4("6ObxxOugQMV2LnY9RTn7", "SsfrwTCsWtybsmoQuiJ6AUhYY9Fc1qlX9p7B5wK7", ""),
+    Creds:  credentials.NewStaticV4("minioadmin", "minioadmin123", ""),
     Secure: false,
 })
 // Error handling and status update...
 ```
 
-In a production environment, you would( we will see how at the end):
+In a production environment, you would (we will see how at the end):
 1. Store these credentials in a Kubernetes Secret
 2. Configure the MinIO endpoint via environment variables or config maps
+
+> **Workshop credentials:** Use `minioadmin` / `minioadmin123` — these match the MinIO instance started in the setup step.
 
 ### Backup Status Updates
 
@@ -302,7 +304,6 @@ This marks the backup as completed and records the filename for future reference
 ## Testing the Full Backup Process
 
 ### Create test resources
-### Create test resources
 
 1. Create a Namespace
 
@@ -380,10 +381,10 @@ EOF
 
 1. Install manifests:
    ```sh
-   make manifests & make install
+   make manifests && make install
    ```
 
-2. Run the controller:
+2. **Open a new terminal**, then run the controller (it blocks the terminal with logs):
    ```sh
    make run
    ```
@@ -407,7 +408,7 @@ kubectl apply -f - <<EOF
         - name: Deployment
           group: apps
           version: v1
-        storageBucket: devopsdayszh
+        storageBucket: workshop-backups
 EOF
 ```
 
@@ -488,7 +489,7 @@ func (r *BackupReconciler) Reconcile(ctx context.Context, req ctrl.Request) (ctr
 
 	// Initialize MinIO client (replace with your actual credentials and endpoint)
 	minioClient, err := minio.New("localhost:9000", &minio.Options{
-		Creds:  credentials.NewStaticV4("9jIQ6e0hNVmZ4tt2nQRw", "YsM81SmDpTFnXMgJLRstrAqgD4ixp9tq8re9FO9Q", ""),
+		Creds:  credentials.NewStaticV4("minioadmin", "minioadmin123", ""),
 		Secure: false,
 	})
 	if err != nil {

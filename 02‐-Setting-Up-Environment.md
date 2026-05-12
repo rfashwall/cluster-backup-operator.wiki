@@ -68,11 +68,15 @@ docker run \
    -p 9001:9001 \
    --user $(id -u):$(id -g) \
    --name minio \
-   -e "MINIO_ROOT_USER=root" \
-   -e "MINIO_ROOT_PASSWORD=root1234" \
+   -e "MINIO_ROOT_USER=minioadmin" \
+   -e "MINIO_ROOT_PASSWORD=minioadmin123" \
    -v ${HOME}/minio/data:/data \
    quay.io/minio/minio server /data --console-address ":9001"
 ```
+
+> **Codespace users:** After starting MinIO, open the **Ports** panel in VS Code (bottom bar), find port 9001, and click the globe icon to open it in your browser. The port must be set to **Public** visibility for the MinIO console to load.
+
+> **Note:** The credentials above are for the workshop only — never use simple passwords like these in a real environment.
 
 # Local Setup
 
@@ -112,16 +116,35 @@ docker run \
  - We'll use Docker to set up a MinIO instance.
 
    ```bash
+   mkdir -p ${HOME}/minio/data
+
    docker run \
    -p 9000:9000 \
    -p 9001:9001 \
    --user $(id -u):$(id -g) \
    --name minio \
-   -e "MINIO_ROOT_USER=root" \
-   -e "MINIO_ROOT_PASSWORD=root1234" \
+   -e "MINIO_ROOT_USER=minioadmin" \
+   -e "MINIO_ROOT_PASSWORD=minioadmin123" \
    -v ${HOME}/minio/data:/data \
    quay.io/minio/minio server /data --console-address ":9001"
    ```
- - In a new browser open [http://localhost:9001](http://localhost:9001), login and create a new bucket named `devopsdayszh` 
+ - In a new browser open [http://localhost:9001](http://localhost:9001), login with `minioadmin` / `minioadmin123`, and create a new bucket named `workshop-backups`
       ![minio console](https://github.com/user-attachments/assets/09a44b1b-a1a9-4d54-bee2-32bc60128df3)
+
+> **Note:** These credentials are for the workshop only — never use simple passwords like these in production.
+
+## Step 6: Create a Kind Cluster and Verify kubectl
+
+```bash
+kind create cluster --name workshop
+```
+
+After creation, verify kubectl is pointed at the new cluster:
+
+```bash
+kubectl config use-context kind-workshop
+kubectl get nodes
+```
+
+You should see one node in `Ready` state before continuing.
 

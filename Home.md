@@ -1,6 +1,32 @@
 # Welcome!
 ![cnd](https://github.com/user-attachments/assets/9a1210ec-406d-43e2-8879-011222c2e037)
 
+**Repository:** [https://tinyurl.com/k8s-cbo](https://github.com/rfashwall/cluster-backup-operator)
 
-# https://github.com/rfashwall/cluster-backup-operator
-# [https://tinyurl.com/k8s-cbo](https://github.com/rfashwall/cluster-backup-operator)
+---
+
+## What you will build
+
+A Kubernetes Operator in Go that automates backup and restore of cluster resources to MinIO S3. You will implement Custom Resource Definitions, reconciliation loops, and MinIO integration — from scratch.
+
+## Workshop pages
+
+| # | Topic | Time |
+|---|-------|------|
+| [01 — Intro & Agenda](01‐-Intro) | Goals, prerequisites, agenda | 5 min |
+| [02 — Environment Setup](02‐-Setting-Up-Environment) | Kind, Docker, MinIO, Operator SDK | ~25 min |
+| [03 — Kubernetes & Operators](03‐-Kubernetes-and-Operators-Fundamentals) | Cluster architecture, CRDs, reconciliation | ~30 min |
+| [04 — First Operator](04‐-Building-Our-First-Kubernetes-Operator) | Scaffold, first controller, run locally | ~30 min |
+| [05 — Backup Controller](05‐-Backup-Controller) | Real backup logic, MinIO upload | ~45 min |
+| [06 — Restore Controller](06‐-Restore-Controller) | Download & apply backup, restore CR | ~30 min |
+| [07 — Enhancements & Wrap-up](07‐-Enhancements-&-Final-thoughts) | Secrets, scheduling, next steps | ~20 min |
+
+## Fell behind?
+
+Use the checkpoint branches to catch up:
+
+```bash
+git checkout 01-implement-backup-controller   # backup controller done
+git checkout 02-implement-restore-controller  # restore controller done
+git checkout 03-testing                       # full solution with tests
+```

@@ -31,7 +31,7 @@ cluster-backup-operator/          # Our project root
 ├── PROJECT                      # Metadata about our project
 ├── go.mod                       # Go dependencies
 ├── cmd/main.go                  # The main entry point - starts our operator
-├── api/v1/                      # Custom Resource Definitions
+├── api/v1alpha1/                # Custom Resource Definitions
 │   └── backup_types.go          # Defines what a "Backup" looks like
 ├── internal/controller/         # The brain of our operator
 │   └── backup_controller.go     # Logic for handling Backup resources
@@ -51,11 +51,11 @@ operator-sdk create api --group devopsdayszh --version v1alpha1 --kind Backup --
 
 This creates:
 - `api/v1alpha1/backup_types.go`: Where CRD schema is defined
-- `controllers/backup_controller.go`: Includes implementation of the controller logic
+- `internal/controller/backup_controller.go`: Includes implementation of the controller logic
 
-## Step 3: Define  Custom Resource
+## Step 3: Define Custom Resource
 
-Edit `api/v1alpha1/backup_types.go` to define what  custom resource looks like:
+Edit `api/v1alpha1/backup_types.go` to define what our custom resource looks like:
 
 ```go
 package v1alpha1
@@ -112,7 +112,7 @@ This defines:
 
 ## Step 4: Generate Code and Manifests
 
-After defining  API, you need to generate code and CRD manifests:
+After defining the API, you need to generate code and CRD manifests:
 
 ```bash
 # Generate Go code based on  API definition
@@ -128,7 +128,7 @@ These commands:
 
 ## Step 5: Implement the Controller Logic
 
-Edit `controllers/backup_controller.go` to implement  controller logic:
+Edit `internal/controller/backup_controller.go` to implement the controller logic:
 
 ```go
 package controller
@@ -207,19 +207,19 @@ The controller:
 
 ## Step 6: Install the CRD and Run the Operator Locally
 
-First, install the Custom Resource Definition in  cluster:
+First, install the Custom Resource Definition in your cluster:
 
 ```bash
 make install
 ```
 
-Then run the operator locally:
+Then run the operator locally. **Open a new terminal** before running this command — it runs in the foreground and shows logs:
 
 ```bash
 make run
 ```
 
-This starts  operator and connects it to  Kubernetes cluster. The operator will run in the foreground and show logs.
+This starts the operator and connects it to your Kubernetes cluster.
 
 ## Step 7: Create a Backup Custom Resource
 
@@ -231,7 +231,7 @@ kind: Backup
 metadata:
   name: hello-operator
 spec:
-  message: "Hello CloudNativeDenmark, this is my first Kubernetes Operator!"
+  message: "Hello CloudNativeItaly, this is my first Kubernetes Operator!"
 ```
 
 Apply it to  cluster:
@@ -289,128 +289,15 @@ kubectl delete backups --all
 make uninstall
 ```
 
-# Breaking it Down
+# Key Concepts in This Controller
 
+| Piece | Purpose |
+|---|---|
+| `BackupReconciler` struct | Holds the Kubernetes client and scheme; one per controller |
+| `//+kubebuilder:rbac:...` annotations | Tell `make manifests` which RBAC rules to generate |
+| `r.Get(ctx, req.NamespacedName, backup)` | Fetch the resource that triggered reconciliation |
+| `errors.IsNotFound(err)` | Ignore deletes — the CR is already gone, nothing to do |
+| `r.Status().Update(ctx, backup)` | Write back to the status subresource (separate from spec) |
+| `ctrl.NewControllerManagedBy(mgr).For(...)` | Register this reconciler to watch `Backup` objects |
 
-## Package and Import Declarations
-
-```go
-package controller
-
-import (
-	"context"
-
-	"github.com/rfashwall/cluster-backup-operator/api/v1alpha1"
-	"k8s.io/apimachinery/pkg/api/errors"
-	"k8s.io/apimachinery/pkg/runtime"
-	ctrl "sigs.k8s.io/controller-runtime"
-	"sigs.k8s.io/controller-runtime/pkg/client"
-	"sigs.k8s.io/controller-runtime/pkg/log"
-)
-```
-
-This section establishes the foundational structure of our operator:
-- Declares the `controller` package
-- Imports necessary libraries
-
-## Controller Structure Definition
-
-```go
-// BackupReconciler reconciles a Backup object
-type BackupReconciler struct {
-	client.Client
-	Scheme *runtime.Scheme
-}
-```
-
-Here we define the main controller structure:
-- `BackupReconciler` is the core controller type that implements the reconciliation logic
-- It embeds `client.Client` to interact with the Kubernetes API
-- It includes a `Scheme` field to help with object serialization/deserialization
-
-## RBAC Annotations
-
-```go
-//+kubebuilder:rbac:groups=backups.devopsdayszh.operators.com,resources=backups,verbs=get;list;watch;create;update;patch;delete
-//+kubebuilder:rbac:groups=backups.devopsdayszh.operators.com,resources=backups/status,verbs=get;update;patch
-//+kubebuilder:rbac:groups=backups.devopsdayszh.operators.com,resources=backups/finalizers,verbs=update
-
-```
-
-These annotations are used by kubebuilder to generate RBAC (Role-Based Access Control) configurations:
-- They specify what permissions our operator needs to function
-- Defines access to backup resources, their status subresource, and finalizers
-- These annotations are processed during code generation to create proper RBAC manifests
-
-## Reconciliation Function (First Part)
-
-```go
-// Reconcile handles the backup resource
-func (r *BackupReconciler) Reconcile(ctx context.Context, req ctrl.Request) (ctrl.Result, error) {
-	logger := log.FromContext(ctx)
-	logger.Info("Starting reconciliation", "request", req.NamespacedName)
-
-	// Fetch the Backup instance
-	backup := &v1alpha1.Backup{}
-	err := r.Get(ctx, req.NamespacedName, backup)
-	if err != nil {
-		if errors.IsNotFound(err) {
-			// Request object not found, could have been deleted
-			logger.Info("Backup resource not found. Ignoring since object must be deleted")
-			return ctrl.Result{}, nil
-		}
-		// Error reading the object - requeue the request
-		logger.Error(err, "Failed to get Backup")
-		return ctrl.Result{}, err
-	}
-```
-
-This section begins the reconciliation function:
-- Creates a logger from the context
-- Logs the start of reconciliation
-- Handles errors
-
-## Reconciliation Logic (Second Part)
-
-```go
-	// Log the backup message - this is our main "action"
-	logger.Info("*** OPERATOR MESSAGE ***", "message", backup.Spec.Message, "name", backup.Name)
-
-	// Update status to show we processed it (if not already processed)
-	if !backup.Status.Processed {
-		logger.Info("Updating backup status", "name", backup.Name)
-		backup.Status.Processed = true
-		err = r.Status().Update(ctx, backup)
-		if err != nil {
-			logger.Error(err, "Failed to update Backup status")
-			return ctrl.Result{}, err
-		}
-		logger.Info("Successfully updated backup status to processed")
-	}
-
-	return ctrl.Result{}, nil
-}
-```
-
-This section implements the core business logic:
-- Logs the message 
-- If not processed:
-  - Updates the status to mark it as processed
-  - Handles any errors during status update
-  - Logs successful status updates
-
-## Controller Registration
-
-```go
-// SetupWithManager sets up the controller with the Manager
-func (r *BackupReconciler) SetupWithManager(mgr ctrl.Manager) error {
-	return ctrl.NewControllerManagedBy(mgr).
-		For(&v1alpha1.Backup{}).
-		Complete(r)
-}
-```
-
-The final section registers the controller with the controller manager:
-- Creates a new controller that's managed by the provided manager
-- Specifies that it watches `Backup` resources
-- Completes the controller setup with our reconciler instance
+Controllers must be **idempotent** — the same reconcile call should be safe to run multiple times. The `if !backup.Status.Processed` guard above is a simple example of that pattern.

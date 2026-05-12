@@ -149,22 +149,27 @@ For each resource in the backup:
 Let's deploy our completed controller:
 
 ```bash
-# Build and deploy the controller
-make manifests & make install
+# Regenerate manifests and install CRDs
+make manifests && make install
+```
+
+**Open a new terminal**, then run the operator (it blocks with logs):
+```bash
 make run
 ```
 
 ### Create a restore
 
 ```bash
-   cat <<EOF | kubectl apply -f -
-    apiVersion: devopsdayszh.operators.com/v1alpha1
-    kind: Restore
-    metadata:
-        name: restore-sample
-    spec:
-        backupName: backup-sample
-        storageBucket: devopsdayszh
+cat <<EOF | kubectl apply -f -
+apiVersion: devopsdayszh.operators.com/v1alpha1
+kind: Restore
+metadata:
+    name: restore-sample
+    namespace: nginx
+spec:
+    backupName: backup-sample
+    storageBucket: workshop-backups
 EOF
 ```
 
@@ -210,7 +215,8 @@ type RestoreReconciler struct {
 }
 
 func (r *RestoreReconciler) Reconcile(ctx context.Context, req ctrl.Request) (ctrl.Result, error) {
-	_ = log.FromContext(ctx)
+	logger := log.FromContext(ctx)
+	logger.Info("Starting reconciliation", "request", req.NamespacedName)
 
 	// Fetch the Restore instance
 	restore := &v1alpha1.Restore{}
@@ -222,9 +228,15 @@ func (r *RestoreReconciler) Reconcile(ctx context.Context, req ctrl.Request) (ct
 		return ctrl.Result{}, err
 	}
 
-	// Initialize MinIO client (replace with your actual credentials and endpoint)
+	// Skip if already finished — prevents re-running on every reconciliation
+	if restore.Status.Status == v1alpha1.RestoreStatusCompleted || restore.Status.Status == v1alpha1.RestoreStatusFailed {
+		logger.Info("Restore already finished, skipping", "status", restore.Status.Status)
+		return ctrl.Result{}, nil
+	}
+
+	// Initialize MinIO client
 	minioClient, err := minio.New("localhost:9000", &minio.Options{
-		Creds:  credentials.NewStaticV4("9jIQ6e0hNVmZ4tt2nQRw", "YsM81SmDpTFnXMgJLRstrAqgD4ixp9tq8re9FO9Q", ""),
+		Creds:  credentials.NewStaticV4("minioadmin", "minioadmin123", ""),
 		Secure: false,
 	})
 
@@ -250,10 +262,20 @@ func (r *RestoreReconciler) Reconcile(ctx context.Context, req ctrl.Request) (ct
 	defer object.Close()
 
 	buf := new(bytes.Buffer)
-	buf.ReadFrom(object)
-	fileContent := buf.String()
+	if _, err := buf.ReadFrom(object); err != nil {
+		restore.Status.Status = v1alpha1.RestoreStatusFailed
+		restore.Status.Message = fmt.Sprintf("Error reading backup data: %v", err)
+		r.Status().Update(ctx, restore)
+		return ctrl.Result{}, fmt.Errorf("failed to read backup object: %w", err)
+	}
+
 	items := make([]unstructured.Unstructured, 0)
-	json.Unmarshal([]byte(fileContent), &items)
+	if err := json.Unmarshal(buf.Bytes(), &items); err != nil {
+		restore.Status.Status = v1alpha1.RestoreStatusFailed
+		restore.Status.Message = fmt.Sprintf("Error parsing backup data: %v", err)
+		r.Status().Update(ctx, restore)
+		return ctrl.Result{}, fmt.Errorf("failed to unmarshal backup: %w", err)
+	}
 
 	for _, obj := range items {
 		//Try to create, if already exists then update.

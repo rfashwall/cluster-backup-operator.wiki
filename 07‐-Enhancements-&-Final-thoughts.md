@@ -10,9 +10,12 @@ To enhance security, we now fetch MinIO credentials from a dedicated Kubernetes 
 
 1. **Secret Creation:**
      ```bash
-     kubectl create secret generic minio-credentials --from-literal=accessKey=p7aLb1u9UrBwaTuIhTZ3 --from-literal=secretKey=5H4bXaCLiQcG4JD0ffKKvMAEbYIlUtCumaJR16pV -n nginx
+     kubectl create secret generic minio-credentials \
+       --from-literal=accessKey=minioadmin \
+       --from-literal=secretKey=minioadmin123 \
+       -n nginx
      ```
-   > Replace `accessKey`, `secretKey`
+   > In a real environment, replace `accessKey` and `secretKey` with your actual MinIO credentials.
 
 2. **Code Modification:**
 
