@@ -143,13 +143,12 @@ Now let's implement the Backup controller in `backup_controller.go`:
 
 ### Controller Structure
 
-The controller needs access to the Kubernetes API and dynamic client:
+The controller embeds the Kubernetes client and the runtime scheme:
 
 ```go
 type BackupReconciler struct {
     client.Client
-    Scheme  *runtime.Scheme
-    Dynamic dynamic.Interface
+    Scheme *runtime.Scheme
 }
 ```
 
@@ -445,7 +444,6 @@ import (
 
 	"k8s.io/apimachinery/pkg/apis/meta/v1/unstructured"
 	"k8s.io/apimachinery/pkg/runtime/schema"
-	"k8s.io/client-go/dynamic"
 
 	v1alpha1 "github.com/rfashwall/cluster-backup-operator/api/v1alpha1"
 )
@@ -453,8 +451,7 @@ import (
 // BackupReconciler reconciles a Backup object
 type BackupReconciler struct {
 	client.Client
-	Scheme  *runtime.Scheme
-	Dynamic dynamic.Interface
+	Scheme *runtime.Scheme
 }
 
 //+kubebuilder:rbac:groups=devopsdayszh.operators.com,resources=backups,verbs=get;list;watch;create;update;patch;delete
@@ -592,8 +589,6 @@ func (r *BackupReconciler) Reconcile(ctx context.Context, req ctrl.Request) (ctr
 
 // SetupWithManager sets up the controller with the Manager.
 func (r *BackupReconciler) SetupWithManager(mgr ctrl.Manager) error {
-	r.Dynamic = dynamic.NewForConfigOrDie(mgr.GetConfig())
-
 	return ctrl.NewControllerManagedBy(mgr).
 		For(&v1alpha1.Backup{}).
 		Complete(r)
