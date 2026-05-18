@@ -46,7 +46,7 @@ Next, we'll define our custom resource (API) and create a controller for it.
 
 ```bash
 # Create a simple API and controller
-operator-sdk create api --group devopsdayszh --version v1alpha1 --kind Backup --resource --controller
+operator-sdk create api --group cloudnativedays --version v1alpha1 --kind Backup --resource --controller
 ```
 
 This creates:
@@ -150,9 +150,9 @@ type BackupReconciler struct {
 	Scheme *runtime.Scheme
 }
 
-//+kubebuilder:rbac:groups=backups.devopsdayszh.operators.com,resources=backups,verbs=get;list;watch;create;update;patch;delete
-//+kubebuilder:rbac:groups=backups.devopsdayszh.operators.com,resources=backups/status,verbs=get;update;patch
-//+kubebuilder:rbac:groups=backups.devopsdayszh.operators.com,resources=backups/finalizers,verbs=update
+//+kubebuilder:rbac:groups=backups.cloudnativedays.operators.com,resources=backups,verbs=get;list;watch;create;update;patch;delete
+//+kubebuilder:rbac:groups=backups.cloudnativedays.operators.com,resources=backups/status,verbs=get;update;patch
+//+kubebuilder:rbac:groups=backups.cloudnativedays.operators.com,resources=backups/finalizers,verbs=update
 
 // Reconcile handles the backup resource
 func (r *BackupReconciler) Reconcile(ctx context.Context, req ctrl.Request) (ctrl.Result, error) {
@@ -226,7 +226,7 @@ This starts the operator and connects it to your Kubernetes cluster.
 Open a new terminal and create a sample CR. First, create a file named `config/samples/backups_v1alpha1_backup.yaml`:
 
 ```yaml
-apiVersion: devopsdayszh.operators.com/v1alpha1
+apiVersion: cloudnativedays.operators.com/v1alpha1
 kind: Backup
 metadata:
   name: hello-operator
