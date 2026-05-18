@@ -1,5 +1,7 @@
 # Welcome!
-![cnd](https://github.com/user-attachments/assets/9a1210ec-406d-43e2-8879-011222c2e037)
+
+<img width="1024" height="564" alt="CNDI Banner" src="https://github.com/user-attachments/assets/41cbe31a-8f81-4a3c-b24f-849a3d0f0fd1" />
+
 
 **Repository:** [https://tinyurl.com/k8s-cbo](https://github.com/rfashwall/cluster-backup-operator)
 
