@@ -161,6 +161,8 @@ make run
 ### Create a restore
 
 ```bash
+kubectl create ns nginx 
+
 cat <<EOF | kubectl apply -f -
 apiVersion: operators.com/v1alpha1
 kind: Restore
