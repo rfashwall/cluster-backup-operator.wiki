@@ -223,7 +223,7 @@ This starts the operator and connects it to your Kubernetes cluster.
 
 ## Step 7: Create a Backup Custom Resource
 
-Open a new terminal and create a sample CR. First, create a file named `config/samples/backups_v1alpha1_backup.yaml`:
+Open a new terminal and create a sample CR. First, create a file named `config/samples/v1alpha1_backup.yaml`:
 
 ```yaml
 apiVersion: cloudnativedays.operators.com/v1alpha1
