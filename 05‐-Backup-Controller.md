@@ -378,6 +378,11 @@ EOF
 ```
 ### Test the complete backup process
 
+0. Update Dependencies
+   ```sh
+   go mod tidy
+   ```
+
 1. Install manifests:
    ```sh
    make manifests && make install
