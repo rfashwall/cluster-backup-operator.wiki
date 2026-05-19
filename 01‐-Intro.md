@@ -60,6 +60,26 @@ Kubernetes Operators extend Kubernetes functionality by automating complex, doma
 - **Next Steps and Resources:**  Discover additional resources and learning materials to continue your Operator development journey.
 
 
+### Diagrams
+
+```mermaid
+  flowchart LR
+      user([User])
+
+      subgraph cluster["Kubernetes Cluster"]
+          operator["Cluster Backup<br/>Operator"]
+          resources["Cluster Resources<br/>(Deployments, Secrets…)"]
+      end
+
+      minio[("MinIO S3")]
+
+      user -->|"Backup / Restore<br/>request"| operator
+      operator -->|"reads"| resources
+      operator -->|"Backup: save"| minio
+      minio -->|"Restore: load"| operator
+      operator -->|"recreates"| resources
+```
+
 ### 📖 Additional Resources
 
 - [Kubernetes Operator Documentation](https://kubernetes.io/docs/concepts/extend-kubernetes/operator/)
