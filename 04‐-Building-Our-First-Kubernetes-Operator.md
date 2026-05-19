@@ -46,7 +46,7 @@ Next, we'll define our custom resource (API) and create a controller for it.
 
 ```bash
 # Create a simple API and controller
-operator-sdk create api --group cloudnativedays --version v1alpha1 --kind Backup --resource --controller
+operator-sdk create api cloudnativedays --version v1alpha1 --kind Backup --resource --controller
 ```
 
 This creates:
