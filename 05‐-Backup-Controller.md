@@ -7,6 +7,40 @@ The implementation consists of two main components:
 1. A Custom Resource Definition (CRD) for `Backup` resources
 2. A controller that processes these resources and performs the actual backup
 
+
+### The Big Picture
+
+```mermaid
+  flowchart TB
+      user([User / Operator])
+
+      subgraph k8s["Kubernetes Cluster"]
+          api[Kubernetes API Server]
+
+          subgraph crds["Custom Resources (CRDs)"]
+              backupCR["Backup CR<br/>spec: resources, storageBucket<br/>status: InProgress / Completed / Failed"]
+          end
+
+          subgraph operator["Cluster Backup Operator"]
+              bc["BackupReconciler<br/>(reconcile loop)"]
+          end
+
+          res["Cluster Resources<br/>Deployments, Services,<br/>Secrets, ConfigMaps…"]
+      end
+
+      minio[("MinIO S3<br/>backup bucket<br/>&lt;backup-name&gt;.json")]
+
+      %% Backup flow
+      user -->|1. kubectl apply Backup| api
+      api --> backupCR
+      backupCR -->|watch / triggers| bc
+      bc -->|2. List requested resources| api
+      api --> res
+      res -->|resource objects| bc
+      bc -->|3. Serialize to JSON & upload| minio
+      bc -->|4. Update status| backupCR
+```
+
 ### Checkout checkpoint
 ```bash
 git checkout 01-implement-backup-controller
