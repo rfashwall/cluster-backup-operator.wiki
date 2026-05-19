@@ -159,12 +159,18 @@ make run
 ```
 
 ### Wipe out the cluster
-We will try to mimic a production disaster, delete the cluster, spin up a new one and do our restore.
+We will try to mimic a production disaster
+
+1. delete the cluster
+
 
 ```sh
-kind delete cluster
+   kind delete cluster --name workshop
+```
+2. spin up a new one and do our restore.
 
-kind create cluster
+```sh
+   kind delete cluster --name workshop
 ``` 
 
 ### Create a restore
