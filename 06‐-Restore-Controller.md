@@ -10,7 +10,7 @@ git checkout 02-implement-restore-controller-new
 ## What we want to achive
 
 ```mermaid
- flowchart TB
+  flowchart TB
       user([User / Operator])
 
       subgraph k8s["Kubernetes Cluster"]
@@ -18,12 +18,10 @@ git checkout 02-implement-restore-controller-new
 
           subgraph crds["Custom Resources (CRDs)"]
               backupCR["Backup CR<br/>spec: resources, storageBucket<br/>status: InProgress / Completed / Failed"]
-              restoreCR["Restore CR<br/>spec: backupName, storageBucket<br/>status: InProgress / Completed / Failed"]
           end
 
           subgraph operator["Cluster Backup Operator"]
               bc["BackupReconciler<br/>(reconcile loop)"]
-              rc["RestoreReconciler<br/>(reconcile loop)"]
           end
 
           res["Cluster Resources<br/>Deployments, Services,<br/>Secrets, ConfigMaps…"]
@@ -40,16 +38,6 @@ git checkout 02-implement-restore-controller-new
       res -->|resource objects| bc
       bc -->|3. Serialize to JSON & upload| minio
       bc -->|4. Update status| backupCR
-
-      %% Restore flow
-      user -->|A. kubectl apply Restore| api
-      api --> restoreCR
-      restoreCR -->|watch / triggers| rc
-      rc -->|B. Download backup JSON| minio
-      rc -->|C. Create / Update resources| api
-      api --> res
-      rc -->|D. Update status| restoreCR
-
 ```
 
 ## 1. Creating the Restore API Types
