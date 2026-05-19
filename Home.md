@@ -2,6 +2,9 @@
 
 <img width="1024" height="564" alt="CNDI Banner" src="https://github.com/user-attachments/assets/41cbe31a-8f81-4a3c-b24f-849a3d0f0fd1" />
 
+<img width="420" height="463" alt="image_878fc3ff-e1ba-4671-9b08-447c28b334dd20260519_141528" src="https://github.com/user-attachments/assets/8a8d406b-600d-4a87-aa02-5c8ac72ac8ba" />
+
+
 
 **Repository:** [https://tinyurl.com/k8s-cbo](https://github.com/rfashwall/cluster-backup-operator)
 
