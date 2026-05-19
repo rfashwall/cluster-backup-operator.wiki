@@ -226,7 +226,7 @@ This starts the operator and connects it to your Kubernetes cluster.
 Open a new terminal and create a sample CR. First, create a file named `config/samples/v1alpha1_backup.yaml`:
 
 ```yaml
-apiVersion: cloudnativedays.operators.com/v1alpha1
+apiVersion: operators.com/v1alpha1
 kind: Backup
 metadata:
   name: hello-operator
