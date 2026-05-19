@@ -157,9 +157,9 @@ type BackupReconciler struct {
 The controller needs appropriate permissions, defined via annotations:
 
 ```go
-//+kubebuilder:rbac:groups=devopsdayszh.operators.com,resources=backups,verbs=get;list;watch;create;update;patch;delete
-//+kubebuilder:rbac:groups=devopsdayszh.operators.com,resources=backups/status,verbs=get;update;patch
-//+kubebuilder:rbac:groups=devopsdayszh.operators.com,resources=backups/finalizers,verbs=update
+//+kubebuilder:rbac:groups=operators.com,resources=backups,verbs=get;list;watch;create;update;patch;delete
+//+kubebuilder:rbac:groups=operators.com,resources=backups/status,verbs=get;update;patch
+//+kubebuilder:rbac:groups=operators.com,resources=backups/finalizers,verbs=update
 
 // For accessing resources to back up
 //+kubebuilder:rbac:groups="",resources=*,verbs=get;list
@@ -396,7 +396,7 @@ EOF
 3. Create a backup:
 ```sh
 kubectl apply -f - <<EOF
-    apiVersion: devopsdayszh.operators.com/v1alpha1
+    apiVersion: operators.com/v1alpha1
     kind: Backup
     metadata:
         name: backup-sample
@@ -459,9 +459,9 @@ type BackupReconciler struct {
 	Scheme *runtime.Scheme
 }
 
-//+kubebuilder:rbac:groups=devopsdayszh.operators.com,resources=backups,verbs=get;list;watch;create;update;patch;delete
-//+kubebuilder:rbac:groups=devopsdayszh.operators.com,resources=backups/status,verbs=get;update;patch
-//+kubebuilder:rbac:groups=devopsdayszh.operators.com,resources=backups/finalizers,verbs=update
+//+kubebuilder:rbac:groups=operators.com,resources=backups,verbs=get;list;watch;create;update;patch;delete
+//+kubebuilder:rbac:groups=operators.com,resources=backups/status,verbs=get;update;patch
+//+kubebuilder:rbac:groups=operators.com,resources=backups/finalizers,verbs=update
 
 // For simplicity, we're adding RBAC permissions to list and get all resources.
 // In a production setting, you'd want to be more specific about what your Operator needs to access.
