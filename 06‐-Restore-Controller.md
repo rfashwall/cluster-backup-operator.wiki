@@ -4,7 +4,7 @@ The Restore API allows users to create restore operations that:
 
 ### Checkout checkpoint
 ```bash
-git checkout 02-implement-restore-controller
+git checkout 02-implement-restore-controller-new
 ```
 
 ## 1. Creating the Restore API Types
