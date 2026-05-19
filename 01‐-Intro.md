@@ -13,6 +13,25 @@ Kubernetes Operators extend Kubernetes functionality by automating complex, doma
 - Restore functionality to recover from a backup stored in MinIO.
 - Logging and status updates for better observability.
 
+
+```mermaid
+  flowchart LR
+      user([User])
+
+      subgraph cluster["Kubernetes Cluster"]
+          operator["Cluster Backup<br/>Operator"]
+          resources["Cluster Resources<br/>(Deployments, Secrets…)"]
+      end
+
+      minio[("MinIO S3")]
+
+      user -->|"Backup / Restore<br/>request"| operator
+      operator -->|"reads"| resources
+      operator -->|"Backup: save"| minio
+      minio -->|"Restore: load"| operator
+      operator -->|"recreates"| resources
+```
+
 #### Prerequisites:
 - **Git** (version control)
 - **GitHub account** (optional)
@@ -58,27 +77,6 @@ Kubernetes Operators extend Kubernetes functionality by automating complex, doma
 #### **Part 5: Wrap-up & Q&A** *(~20 min)*
 - **Open Q&A:** 
 - **Next Steps and Resources:**  Discover additional resources and learning materials to continue your Operator development journey.
-
-
-### Diagrams
-
-```mermaid
-  flowchart LR
-      user([User])
-
-      subgraph cluster["Kubernetes Cluster"]
-          operator["Cluster Backup<br/>Operator"]
-          resources["Cluster Resources<br/>(Deployments, Secrets…)"]
-      end
-
-      minio[("MinIO S3")]
-
-      user -->|"Backup / Restore<br/>request"| operator
-      operator -->|"reads"| resources
-      operator -->|"Backup: save"| minio
-      minio -->|"Restore: load"| operator
-      operator -->|"recreates"| resources
-```
 
 ### 📖 Additional Resources
 
