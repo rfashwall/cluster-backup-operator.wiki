@@ -158,6 +158,15 @@ make manifests && make install
 make run
 ```
 
+### Wipe out the cluster
+We will try to mimic a production disaster, delete the cluster, spin up a new one and do our restore.
+
+```sh
+kind delete cluster
+
+kind create cluster
+``` 
+
 ### Create a restore
 
 ```bash
