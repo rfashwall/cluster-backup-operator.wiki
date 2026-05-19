@@ -102,4 +102,5 @@ To enhance security, we now fetch MinIO credentials from a dedicated Kubernetes 
 - **Policy Enforcement:**  Operators can enforce security policies, scan for vulnerabilities, and ensure compliance with security best practices.
 - **Certificate Management:** Manage TLS certificates for applications, using solutions like cert-manager to automate certificate issuance and renewal.
 
+<img width="512" height="604" alt="building-infrastructure-tools-with-kubernetes-operators-and-go-talk" src="https://github.com/user-attachments/assets/31e67e05-3b29-4bfd-8c44-913a7e0bc21e" />
 
