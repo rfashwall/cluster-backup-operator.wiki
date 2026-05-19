@@ -28,7 +28,7 @@ A Kubernetes Operator in Go that automates backup and restore of cluster resourc
 Use the checkpoint branches to catch up:
 
 ```bash
-git checkout 01-implement-backup-controller   # backup controller done
-git checkout 02-implement-restore-controller  # restore controller done
-git checkout 03-testing                       # full solution with tests
+git checkout 01-implement-backup-controller       # backup controller done
+git checkout 02-implement-restore-controller-new  # restore controller done
+git checkout final                                # full solution with tests
 ```
